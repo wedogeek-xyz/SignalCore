@@ -5,7 +5,7 @@ Conception : `docs/CONCEPTION.md` (décisions du 2026-12-02).
 
 ## v0.1.0 — API commune de brouillage (demandes du 2026-12-02)
 
-> Statut : A, B, C codés le 2026-12-02, **compilés sans erreur** (F7) ; **à tester** en jeu avec SignalJammer.
+> Statut : A, B, C codés le 2026-12-02, **compilés sans erreur** (F7) ; testés OK en solo avec SignalJammer le 2026-12-02 (Workbench). Version 0.1.0 (tag) ; multijoueur à tester sur le serveur.
 
 ### A. Types de signaux
 - [x] `SIG_SignalTypes` : types fournis `RADIO`, `GPS`, `SATELLITE`.
