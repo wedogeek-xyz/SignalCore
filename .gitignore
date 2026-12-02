@@ -1,0 +1,8 @@
+# Cache de la base de ressources du Workbench (regenere automatiquement)
+resourceDatabase.rdb
+
+# Fichiers systeme / editeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp

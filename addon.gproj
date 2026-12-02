@@ -1,0 +1,8 @@
+GameProject {
+ ID "SignalCore"
+ GUID "6B04B12CC0835C1B"
+ TITLE "SignalCore"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}
