@@ -11,7 +11,7 @@ Fichier de référence de l'API commune ; SignalJammer et ArtySupport y renvoien
 |---|---|---|
 | Radio (objet) | `BaseRadioComponent` | `SetPower`, `IsPowered`, `SetEncryptionKey`, `TransceiversCount`, `GetTransceiver(i)`, `IsEditorRadio` |
 | Émetteur-récepteur | `BaseTransceiver` | fréquence (kHz), `GetRange` / **`SetRange` (serveur seulement, 1–65535 m)**, `IsMuted` / `SetMuteState` |
-| Toutes les radios d'une zone | `ChimeraWorld.GetRadioManager().GetTransceiversInRange(pos, rayon, out liste)` | |
+| Toutes les radios d'une zone | ~~`GetRadioManager().GetTransceiversInRange`~~ **fait planter le moteur** → registre maison des `SCR_RadioComponent` | |
 | Voix (VoN) | `VoNComponent` / `SCR_VoNComponent` | Le **moteur** calcule la portée et une qualité 0–1 ; le script n'est prévenu qu'après (`OnReceive(..., quality)`, invoker `m_OnReceivedVON`). La qualité ne peut pas être modifiée. |
 | Message scripté | `BaseTransceiver.BeginTransmission` → `OnDelivery(receiver, freq, quality)` | Contrôle total côté script. |
 | Brouillage, GPS, satellite | — | **N'existent pas** dans le jeu : tout est à inventer. |
@@ -148,7 +148,7 @@ Désactiver l'attribut supprime l'entité. *(À valider : attributs GM sur une e
 
 ### 5.4 Effets sur la RADIO (voix)
 **Serveur** (toutes les ~1 s) :
-1. Pour chaque brouilleur actif brouillant `RADIO` : `GetTransceiversInRange(position, rayon total)`.
+1. Chaque seconde, pour chaque radio d'inventaire (registre `JAM_RadioRegistry`) : intensité `RADIO` à la position de son porteur.
 2. Pour chaque émetteur-récepteur trouvé (radios de GM exclues : `IsEditorRadio`) :
    intensité `j` à la position de la radio → `SetRange(portéeOrigine × (1 − j))` (minimum 1 m).
 3. Mémoriser la portée d'origine (map émetteur → portée) et la **rendre** quand la radio sort de la zone,
