@@ -13,7 +13,7 @@ class SIG_SignalTypes
 	static const string SATELLITE = "SATELLITE";
 
 	//! Version de l'API SignalCore. Augmentee a chaque ajout ; jamais de suppression.
-	static const int API_VERSION = 1;
+	static const int API_VERSION = 2;	// 2 : GPS brouille (SIG_JammingManager.GetGpsPosition, HasGpsSignal)
 
 	protected static ref array<string> s_aIds = {};
 	protected static ref array<string> s_aNames = {};

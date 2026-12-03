@@ -1,4 +1,4 @@
-# Textes Workshop — SignalCore 0.1.0
+# Textes Workshop — SignalCore 0.2.0
 
 ## Summary (résumé court)
 
@@ -26,9 +26,10 @@ Shared signal-jamming API (radio, GPS, satellite) for other mods. No content: us
 - `SIG_JammingManager.GetJammingAt(entité, type)`, événement `GetOnSourcesChanged()`
 - Sources : `SIG_JammingSource` (position fixe ou entité suivie, rayons, types, force, allumée)
 - Nouveau type : `SIG_SignalTypes.Register("DRONE_LINK", "Liaison drone")`
-- Version de l'API : `SIG_SignalTypes.API_VERSION` (= 1)
+- GPS brouillé (même fausse position dans tous les mods) : `SIG_JammingManager.HasGpsSignal(position)`, `GetGpsPosition(position, idJoueur)`
+- Version de l'API : `SIG_SignalTypes.API_VERSION` (= 2)
 
-Version 0.1.0 : testée en solo dans le Workbench. Retours bienvenus !
+Version 0.2.0 : testée dans le Workbench (0.1.0 testée sur serveur dédié). Retours bienvenus !
 
 ### EN
 
@@ -44,9 +45,10 @@ Version 0.1.0 : testée en solo dans le Workbench. Retours bienvenus !
 - `SIG_JammingManager.GetJammingAt(entity, type)`, `GetOnSourcesChanged()` event
 - Sources: `SIG_JammingSource` (fixed position or followed entity, radii, types, strength, on/off)
 - New type: `SIG_SignalTypes.Register("DRONE_LINK", "Drone link")`
-- API version: `SIG_SignalTypes.API_VERSION` (= 1)
+- Jammed GPS (same fake position in every mod): `SIG_JammingManager.HasGpsSignal(position)`, `GetGpsPosition(position, playerId)`
+- API version: `SIG_SignalTypes.API_VERSION` (= 2)
 
-Version 0.1.0: tested solo in Workbench. Feedback welcome!
+Version 0.2.0: tested in Workbench (0.1.0 tested on a dedicated server). Feedback welcome!
 
 ---
 

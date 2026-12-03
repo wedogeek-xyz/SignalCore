@@ -166,6 +166,9 @@ Désactiver l'attribut supprime l'entité. *(À valider : attributs GM sur une e
 ArtySupport déclare dépendre de **SignalCore** seulement (pas de SignalJammer).
 
 **GPS** (page Outils, `ARTY_FireMissionDialog.GetGpsPosition`) :
+> **Mise à jour du 2026-12-03 (SignalCore 0.2.0, ArtySupport 0.7.1)** : le calcul ci-dessous est désormais fait par
+> SignalCore (`SIG_JammingManager.HasGpsSignal` / `GetGpsPosition(pos, id joueur)`), pour que tous les mods affichent
+> la même fausse position. ArtySupport ne fait plus que l'appeler par réflexion.
 - `j = SIG_JammingManager.GetJamming(position du porteur, GPS)` ;
 - `j < 0,8` : position affichée = vraie position + **dérive** de `j × 300 m`, direction qui **varie lentement**
   (pas de saut à chaque image) ;

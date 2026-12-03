@@ -10,8 +10,16 @@
 //!
 //! Utilisation (mod consommateur, ex. ArtySupport) :
 //!   float j = SIG_JammingManager.GetJamming(pos, SIG_SignalTypes.GPS);   // 0 = libre, 1 = brouille
+//!   if (SIG_JammingManager.HasGpsSignal(pos)) gpsPos = SIG_JammingManager.GetGpsPosition(pos, playerId);
 class SIG_JammingManager
 {
+	//! GPS : plus de signal a partir de cette intensite.
+	static const float GPS_NO_SIGNAL = 0.8;
+	//! GPS : decalage maximal de la position (m), multiplie par l'intensite.
+	static const float GPS_MAX_DRIFT = 300;
+	//! GPS : duree d'un tour complet de la direction du decalage (s).
+	static const float GPS_TURN_SECONDS = 240;
+
 	protected static ref array<SIG_JammingSource> s_aSources = {};
 	protected static ref ScriptInvoker s_OnSourcesChanged;
 
@@ -85,6 +93,76 @@ class SIG_JammingManager
 			return 0;
 
 		return GetJamming(ent.GetOrigin(), signalType);
+	}
+
+	//================================================================================================
+	// GPS BROUILLE (API 2) : meme fausse position pour un joueur, quel que soit le mod qui la demande
+	//================================================================================================
+
+	//------------------------------------------------------------------------------------------------
+	//! Le GPS capte-t-il encore a cette position ? Non a partir de GPS_NO_SIGNAL d'intensite.
+	static bool HasGpsSignal(vector truePos)
+	{
+		return GetJamming(truePos, SIG_SignalTypes.GPS) < GPS_NO_SIGNAL;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Position affichee par un GPS a la vraie position truePos.
+	//! - pas de brouillage : la vraie position ;
+	//! - sinon : decalee de (intensite x GPS_MAX_DRIFT) m ; la direction part d'un angle propre a seed
+	//!   (ex. id du joueur) puis tourne lentement (un tour en GPS_TURN_SECONDS s) : la fausse position
+	//!   glisse autour de la vraie au lieu de sauter. Altitude = sol a la fausse position.
+	//! Sans signal (voir HasGpsSignal), renvoie quand meme la position decalee : a l'appelant de
+	//! verifier HasGpsSignal avant.
+	//! Le meme seed donne la meme direction dans tous les mods (a l'heure du monde pres sur chaque machine).
+	static vector GetGpsPosition(vector truePos, int seed)
+	{
+		float jamming = GetJamming(truePos, SIG_SignalTypes.GPS);
+		if (jamming <= 0)
+			return truePos;
+
+		float angle = GetGpsDriftAngle(seed);
+		float drift = jamming * GPS_MAX_DRIFT;
+		vector pos = truePos;
+		pos[0] = truePos[0] + Math.Sin(angle) * drift;
+		pos[2] = truePos[2] + Math.Cos(angle) * drift;
+
+		BaseWorld world = GetGame().GetWorld();
+		if (world)
+			pos[1] = world.GetSurfaceY(pos[0], pos[2]);
+
+		return pos;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Composante X (est) de GetGpsPosition : pour les mods qui appellent par reflexion (retour float).
+	static float GetGpsPositionX(vector truePos, int seed)
+	{
+		return GetGpsPosition(truePos, seed)[0];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Composante Z (nord) de GetGpsPosition : pour les mods qui appellent par reflexion (retour float).
+	static float GetGpsPositionZ(vector truePos, int seed)
+	{
+		return GetGpsPosition(truePos, seed)[2];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Direction du decalage GPS (radians) : angle de depart tire du seed, plus la rotation lente.
+	protected static float GetGpsDriftAngle(int seed)
+	{
+		// Pseudo-hasard stable : meme seed -> meme angle de depart, sur toutes les machines
+		float h = Math.Sin(seed * 12.9898 + 78.233) * 43758.5453;
+		h = h - Math.Floor(h);
+		float start = h * Math.PI2;
+
+		float seconds = 0;
+		BaseWorld world = GetGame().GetWorld();
+		if (world)
+			seconds = world.GetWorldTime() / 1000;
+
+		return start + seconds * Math.PI2 / GPS_TURN_SECONDS;
 	}
 
 	//------------------------------------------------------------------------------------------------

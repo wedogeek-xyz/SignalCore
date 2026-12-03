@@ -26,6 +26,16 @@ Conception : `docs/CONCEPTION.md` (décisions du 2026-12-02).
 - [ ] Mod sans contenu, publié sur le Workshop avant SignalJammer et la version d'ArtySupport qui en dépend.
 - [ ] Documentation courte de l'API pour les autres moddeurs (description Workshop).
 
+## v0.2.0 — GPS brouillé dans l'API (demande du 2026-12-03)
+
+> Statut : codé et testé OK le 2026-12-03 (Workbench, avec SignalJammer et ArtySupport). **Version 0.2.0 (tag)**. `API_VERSION` = 2.
+
+- [x] `SIG_JammingManager.HasGpsSignal(position)` : plus de signal à partir de 80 % (`GPS_NO_SIGNAL`).
+- [x] `GetGpsPosition(position, graine)` : position décalée de intensité × 300 m (`GPS_MAX_DRIFT`), direction tirée
+      de la graine (id du joueur) puis un tour en 4 min (`GPS_TURN_SECONDS`) ; altitude du sol.
+- [x] `GetGpsPositionX / Z` (retour float) pour les mods qui appellent par réflexion (ArtySupport).
+- [x] Même position dans la tablette ArtySupport et dans la fenêtre de debug de SignalJammer : **testé OK le 2026-12-03** (Workbench).
+
 ## Plus tard (non prioritaire)
 - [ ] Mode « leurre » (spoofing) : une source qui fausse au lieu de bloquer.
 - [ ] Obstacles (relief, bâtiments) qui atténuent le brouillage.
