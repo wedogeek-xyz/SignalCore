@@ -165,6 +165,38 @@ class SIG_JammingManager
 		return start + seconds * Math.PI2 / GPS_TURN_SECONDS;
 	}
 
+	//================================================================================================
+	// QUALITE DU SIGNAL (API 3) : brouillage + environnement
+	//================================================================================================
+
+	//------------------------------------------------------------------------------------------------
+	//! Qualite d'un signal (0 = rien, 1 = parfait) pour le porteur d'un appareil (joueur, vehicule, objet) :
+	//! (1 - brouillage) x visibilite du satellite pour SATELLITE (SIG_Satellite : toit, mur, relief) ;
+	//! (1 - brouillage) pour les autres types. 1 si l'entite est nulle.
+	static float GetSignalQuality(IEntity bearer, string signalType)
+	{
+		if (!bearer)
+			return 1;
+
+		float quality = 1 - GetJamming(bearer.GetOrigin(), signalType);
+		if (signalType == SIG_SignalTypes.SATELLITE && quality > 0)
+			quality *= SIG_Satellite.GetVisibility(bearer);
+
+		return Math.Clamp(quality, 0, 1);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Comme GetSignalQuality, depuis une position d'antenne.
+	//! \param ignore Entite qui ne bloque pas le satellite, avec son vehicule (peut etre nulle).
+	static float GetSignalQualityAt(vector antennaPos, string signalType, IEntity ignore)
+	{
+		float quality = 1 - GetJamming(antennaPos, signalType);
+		if (signalType == SIG_SignalTypes.SATELLITE && quality > 0)
+			quality *= SIG_Satellite.GetVisibilityAt(antennaPos, ignore);
+
+		return Math.Clamp(quality, 0, 1);
+	}
+
 	//------------------------------------------------------------------------------------------------
 	//! Remplit la liste avec les sources enregistrees (actives ou non).
 	static void GetSources(notnull array<SIG_JammingSource> sources)

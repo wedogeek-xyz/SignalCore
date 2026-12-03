@@ -1,4 +1,4 @@
-# Textes Workshop — SignalCore 0.2.0
+# Textes Workshop — SignalCore 0.3.0
 
 ## Summary (résumé court)
 
@@ -27,9 +27,11 @@ Shared signal-jamming API (radio, GPS, satellite) for other mods. No content: us
 - Sources : `SIG_JammingSource` (position fixe ou entité suivie, rayons, types, force, allumée)
 - Nouveau type : `SIG_SignalTypes.Register("DRONE_LINK", "Liaison drone")`
 - GPS brouillé (même fausse position dans tous les mods) : `SIG_JammingManager.HasGpsSignal(position)`, `GetGpsPosition(position, idJoueur)`
-- Version de l'API : `SIG_SignalTypes.API_VERSION` (= 2)
+- Satellite de communication fixe (sud, 70°) : visibilité selon l'environnement (toits, murs, relief, feuillage),
+  `SIG_JammingManager.GetSignalQuality(porteur, SIG_SignalTypes.SATELLITE)` → brouillage et obstacles ensemble
+- Version de l'API : `SIG_SignalTypes.API_VERSION` (= 3)
 
-Version 0.2.0 : testée dans le Workbench (0.1.0 testée sur serveur dédié). Retours bienvenus !
+Version 0.3.0 : testée dans le Workbench (0.1.0 testée sur serveur dédié). Retours bienvenus !
 
 ### EN
 
@@ -46,9 +48,11 @@ Version 0.2.0 : testée dans le Workbench (0.1.0 testée sur serveur dédié). R
 - Sources: `SIG_JammingSource` (fixed position or followed entity, radii, types, strength, on/off)
 - New type: `SIG_SignalTypes.Register("DRONE_LINK", "Drone link")`
 - Jammed GPS (same fake position in every mod): `SIG_JammingManager.HasGpsSignal(position)`, `GetGpsPosition(position, playerId)`
-- API version: `SIG_SignalTypes.API_VERSION` (= 2)
+- Fixed communication satellite (south, 70°): visibility from the environment (roofs, walls, terrain, foliage),
+  `SIG_JammingManager.GetSignalQuality(bearer, SIG_SignalTypes.SATELLITE)` → jamming and obstacles combined
+- API version: `SIG_SignalTypes.API_VERSION` (= 3)
 
-Version 0.2.0: tested in Workbench (0.1.0 tested on a dedicated server). Feedback welcome!
+Version 0.3.0: tested in Workbench (0.1.0 tested on a dedicated server). Feedback welcome!
 
 ---
 

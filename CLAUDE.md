@@ -27,6 +27,7 @@ Spécifique à ce mod :
 | `scripts/Game/SIG/SIG_SignalTypes.c` | Types de signaux (RADIO, GPS, SATELLITE + `Register`), `API_VERSION` |
 | `scripts/Game/SIG/SIG_JammingSource.c` | Une source : position (entité ou fixe), rayons, force, types, actif ; calcul dégressif `ComputeAt` |
 | `scripts/Game/SIG/SIG_JammingManager.c` | Registre local (références faibles), `GetJamming` (max), `OnSourcesChanged`, purge |
+| `scripts/Game/SIG/SIG_Satellite.c` | Satellite fixe (sud, 70°) : éventail de 9 traits (6°) depuis l'antenne, visibilité pondérée, mémoire 1 s / 2 m ; `GetSignalQuality` dans le manager |
 
 ## Savoir-faire propre à ce mod
 - (rien pour l'instant)

@@ -36,6 +36,38 @@ Conception : `docs/CONCEPTION.md` (décisions du 2026-12-02).
 - [x] `GetGpsPositionX / Z` (retour float) pour les mods qui appellent par réflexion (ArtySupport).
 - [x] Même position dans la tablette ArtySupport et dans la fenêtre de debug de SignalJammer : **testé OK le 2026-12-03** (Workbench).
 
+## v0.3.0 — Visibilité du satellite (décisions du 2026-12-03)
+
+> **Version 0.3.0 (tag) le 2026-12-03.** Statut : codé le 2026-12-03, **testé OK le 2026-12-03** (Workbench) : découvert, bâtiment, mur, véhicule, forêt ;
+> derrière une crête « OK mais pas sûr » → dessin des traits ajouté pour vérifier. `API_VERSION` = 3. Code : `SIG_Satellite.c`.
+
+- [x] **Satellite de communication fixe** (géostationnaire), partagé par tous les mods : direction **sud**, hauteur
+      **70°** par défaut (constantes à un seul endroit ; réglage GM / scénario dans une version future).
+- [x] **Éventail de 5 traits** (`TraceMove`) partant de l'antenne (yeux du joueur) vers le satellite : centre + 4 à ±3°
+      (haut, bas, gauche, droite), longueur 1,5 km (bâtiments, relief, objets). Visibilité = somme des poids des traits
+      qui passent : **centre 40 %, chaque autre 15 %** (décision du 2026-12-03 : éventail plutôt que traits parallèles).
+- [x] Après le 1er test avec le dessin (2026-12-03) : **9 traits** (centre + 4 en croix + 4 en diagonale) écartés de **6°**,
+      centre 20 %, chaque autre 10 % : dégradation plus progressive au coin d'un bâtiment ou derrière une crête.
+      Testé OK le 2026-12-03 (sous un pont : 3/9, 30 %, liaison instable). Pas de 2e couronne à 10° (décision du 2026-12-03) :
+      elle laisserait passer la liaison sur le pas d'une porte ; ajuster plutôt angle, poids ou paliers si un cas est faux.
+- [x] Le **véhicule de l'opérateur est ignoré** (antenne sur le toit) ; le reste bloque. Les personnages aussi sont ignorés.
+- [x] Résultat gardé en mémoire ~1 s par zone de 2 m (performances : quelques traits par seconde par tablette ouverte,
+      5 traits par envoi côté serveur).
+- [x] API : `SIG_JammingManager.GetSignalQuality(porteur, type)` et `GetSignalQualityAt(position antenne, type, entité à ignorer)`
+      = (1 − brouillage) × visibilité (SATELLITE ; les autres types : 1 − brouillage). `SIG_Satellite.GetVisibility`,
+      `GetVisibilityAt`, `GetClearRays`, `GetDirection`.
+- [x] Fenêtre de debug SignalJammer : visibilité du satellite (traits qui passent / 5).
+- [x] Les **arbres arrêtent les traits** : en forêt, liaison partielle avec de petites pertes de données (testé le 2026-12-03).
+- [x] **Feuillage** (décision du 2026-12-03) : les traits ne s'arrêtent que sur les troncs (collisions). Arbres de 4 m et plus
+      cherchés à 25 m ; couronne = haut de la boîte englobante (au-dessus de 40 % de la hauteur, côtés réduits de 15 %) ;
+      chaque couronne traversée retire **30 %** au poids du trait (la moitié au 1er test, testé OK le 2026-12-03 mais trop fort).
+      Testé OK avec 30 % le 2026-12-03.
+- [x] `GetRayDirection(i)` et `GetRayFractions(porteur, fractions)` pour dessiner l'éventail (debug). Testé OK le 2026-12-03.
+
 ## Plus tard (non prioritaire)
+- [ ] **GPS sous couvert** (version suivante, décision du 2026-12-03) : part de ciel visible (cône de traits) → petite
+      dérive sans brouilleur, « pas de signal » dans un bâtiment.
+- [ ] Réglage GM / scénario de la direction et de la hauteur du satellite.
+- [ ] Radio en sous-sol / bunker : portée réduite.
+- [ ] Forêt : par les traits si les arbres les arrêtent, sinon carte du son (`SoundWorld.GetMapValuesAtPos`, côté joueur seulement).
 - [ ] Mode « leurre » (spoofing) : une source qui fausse au lieu de bloquer.
-- [ ] Obstacles (relief, bâtiments) qui atténuent le brouillage.
