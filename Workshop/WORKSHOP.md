@@ -1,4 +1,4 @@
-# Textes Workshop — SignalCore 0.3.0
+# Textes Workshop — SignalCore 0.3.1
 
 ## Summary (résumé court)
 
@@ -31,7 +31,7 @@ Shared signal-jamming API (radio, GPS, satellite) for other mods. No content: us
   `SIG_JammingManager.GetSignalQuality(porteur, SIG_SignalTypes.SATELLITE)` → brouillage et obstacles ensemble
 - Version de l'API : `SIG_SignalTypes.API_VERSION` (= 3)
 
-Version 0.3.0 : testée dans le Workbench (0.1.0 testée sur serveur dédié). Retours bienvenus !
+Version 0.3.1 : testée dans le Workbench (0.1.0 testée sur serveur dédié). Retours bienvenus !
 
 ### EN
 
@@ -52,7 +52,7 @@ Version 0.3.0 : testée dans le Workbench (0.1.0 testée sur serveur dédié). R
   `SIG_JammingManager.GetSignalQuality(bearer, SIG_SignalTypes.SATELLITE)` → jamming and obstacles combined
 - API version: `SIG_SignalTypes.API_VERSION` (= 3)
 
-Version 0.3.0: tested in Workbench (0.1.0 tested on a dedicated server). Feedback welcome!
+Version 0.3.1: tested in Workbench (0.1.0 tested on a dedicated server). Feedback welcome!
 
 ---
 

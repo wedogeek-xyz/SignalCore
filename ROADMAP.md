@@ -64,6 +64,11 @@ Conception : `docs/CONCEPTION.md` (décisions du 2026-12-02).
       Testé OK avec 30 % le 2026-12-03.
 - [x] `GetRayDirection(i)` et `GetRayFractions(porteur, fractions)` pour dessiner l'éventail (debug). Testé OK le 2026-12-03.
 
+## v0.3.1 — Republication (2026-12-03)
+
+> Même code que 0.3.0, republié sur le Workshop (« Force publish ») pour tester le serveur dédié, où SignalJammer était refusé
+> (« Addon has dependencies which are not supported on any platform »). **Version 0.3.1 (tag).**
+
 ## Plus tard (non prioritaire)
 - [ ] **GPS sous couvert** (version suivante, décision du 2026-12-03) : part de ciel visible (cône de traits) → petite
       dérive sans brouilleur, « pas de signal » dans un bâtiment.

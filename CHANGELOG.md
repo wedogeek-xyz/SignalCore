@@ -1,5 +1,10 @@
 # Changelog — SignalCore
 
+## 0.3.1 — 2026-12-03 « Republication »
+
+Aucun changement de code / no code change : même contenu que 0.3.0, republié sur le Workshop pour tester le
+serveur dédié (SignalJammer y était refusé). Same content as 0.3.0, republished to test the dedicated server.
+
 ## 0.3.0 — 2026-12-03 « Visibilité du satellite »
 
 `SIG_SignalTypes.API_VERSION` = 3. Rien n'est retiré : les mods écrits pour 0.1.0 et 0.2.0 fonctionnent toujours.
